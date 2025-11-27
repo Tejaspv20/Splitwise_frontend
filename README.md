@@ -1,73 +1,123 @@
-# Welcome to your Lovable project
+# SplitWise - Expense Splitting Frontend
 
-## Project info
+A React + Vite frontend application for splitting expenses with groups. Built with plain CSS and Axios for API calls.
 
-**URL**: https://lovable.dev/projects/1b0f3498-2a24-4e17-bd3d-a72f43ef3222
+## Features
 
-## How can I edit this code?
+- **User Authentication**: Register and login with JWT tokens
+- **Group Management**: Create and view expense groups
+- **Expense Tracking**: Add and view expenses within groups
+- **Protected Routes**: All main pages require authentication
+- **Responsive Design**: Works on desktop and mobile devices
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- React 18
+- Vite
+- React Router v6
+- Axios (HTTP client)
+- Plain CSS (no frameworks)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1b0f3498-2a24-4e17-bd3d-a72f43ef3222) and start prompting.
+## Prerequisites
 
-Changes made via Lovable will be committed automatically to this repo.
+- Node.js 18+ and npm
+- Backend server running at `http://localhost:8081`
 
-**Use your preferred IDE**
+## Installation
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+```bash
+# Clone the repository (if not already done)
+# git clone <your-repo-url>
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+# Install dependencies
+npm install
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project Structure
 
-**Use GitHub Codespaces**
+```
+src/
+├── api/
+│   └── axiosClient.js       # Axios instance with interceptors
+├── context/
+│   └── AuthContext.jsx      # Authentication context provider
+├── pages/
+│   ├── Login.jsx            # Login page
+│   ├── Register.jsx         # Registration page
+│   ├── Dashboard.jsx        # Main dashboard
+│   ├── Groups.jsx           # List all groups
+│   ├── CreateGroup.jsx      # Create new group
+│   ├── GroupDetails.jsx     # View group and expenses
+│   └── AddExpense.jsx       # Add new expense
+├── router/
+│   ├── AppRouter.jsx        # Main router configuration
+│   └── ProtectedRoute.jsx   # Auth-protected route wrapper
+├── components/
+│   ├── Navbar.jsx           # Navigation bar
+│   ├── GroupCard.jsx        # Group display card
+│   └── ExpenseCard.jsx      # Expense display card
+├── styles/
+│   ├── global.css           # Global styles and variables
+│   ├── Navbar.css           # Navbar styles
+│   ├── Login.css            # Login page styles
+│   ├── Register.css         # Register page styles
+│   ├── Dashboard.css        # Dashboard styles
+│   ├── Groups.css           # Groups page styles
+│   ├── CreateGroup.css      # Create group styles
+│   ├── GroupDetails.css     # Group details styles
+│   ├── AddExpense.css       # Add expense styles
+│   ├── GroupCard.css        # Group card styles
+│   └── ExpenseCard.css      # Expense card styles
+├── App.jsx                  # Main App component
+└── main.jsx                 # Application entry point
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Backend API Endpoints
 
-## What technologies are used for this project?
+The app expects the following backend endpoints at `http://localhost:8081`:
 
-This project is built with:
+### Authentication
+- `POST /auth/register` - Register new user
+- `POST /auth/login` - Login and receive JWT token
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Groups
+- `GET /groups` - Get all user groups
+- `GET /groups/:id` - Get group details
+- `POST /groups/create` - Create new group
 
-## How can I deploy this project?
+### Expenses
+- `GET /expenses/group/:groupId` - Get expenses for a group
+- `POST /expenses/add` - Add new expense
 
-Simply open [Lovable](https://lovable.dev/projects/1b0f3498-2a24-4e17-bd3d-a72f43ef3222) and click on Share -> Publish.
+## Authentication
 
-## Can I connect a custom domain to my Lovable project?
+- JWT tokens are stored in `localStorage` under the key `token`
+- User data is stored under the key `user`
+- All protected API calls include `Authorization: Bearer <token>` header
+- 401 responses automatically redirect to login
 
-Yes, you can!
+## Development
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```bash
+# Start development server
+npm run dev
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Demo Mode
+
+If the backend is not connected, the app will display demo data to showcase the UI. Connect to the Spring Boot backend to use real data.
+
+## License
+
+MIT
