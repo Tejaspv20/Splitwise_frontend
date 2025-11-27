@@ -2,11 +2,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import path from 'path';
 
-// https://vitejs.dev/config/
 export default defineConfig({
   server: {
-    host: '::',
-    port: 8080,
+    host: false,       // only localhost
+    port: 5173,        // your frontend port
+    proxy: {
+      // forward /api -> backend
+      '/api': {
+        target: 'http://localhost:8081',
+        changeOrigin: true,
+        secure: false,
+        // optional: rewrite if backend expects no /api prefix
+        // rewrite: (path) => path.replace(/^\/api/, '')
+      }
+    }
   },
   plugins: [react()],
   resolve: {

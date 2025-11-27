@@ -1,13 +1,13 @@
 import axios from 'axios';
 
 const axiosClient = axios.create({
-  baseURL: 'http://localhost:8081',
+  baseURL: 'http://localhost:8081/api',   // FIXED
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Request interceptor - attach token to all requests
+// Attach token to every request
 axiosClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -16,20 +16,16 @@ axiosClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// Response interceptor - handle 401 errors
+// Handle 401 globally
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // Clear token and user data
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      // Redirect to login
       window.location.href = '/login';
     }
     return Promise.reject(error);
